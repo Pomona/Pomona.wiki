@@ -66,7 +66,7 @@ As JSON only has a limited set of primitive types other values must be contained
 
 This is only required when the value can be of any type (aka System.Object type in .NET). For properties of a resource that is already known to have a specific type this is required or recommended.
 
-== Nested resources (PROPOSAL)
+## Nested resources (PROPOSAL)
 
 When streaming JSON objects the following formats could be used:
 
