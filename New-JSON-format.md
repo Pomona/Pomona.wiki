@@ -65,3 +65,26 @@ As JSON only has a limited set of primitive types other values must be contained
 ```
 
 This is only required when the value can be of any type (aka System.Object type in .NET). For properties of a resource that is already known to have a specific type this is required or recommended.
+
+== Nested resources (PROPOSAL)
+
+When streaming JSON objects the following formats could be used:
+
+* Line delimited JSON http://en.wikipedia.org/wiki/Line_Delimited_JSON
+* Simple concatenated JSON http://en.wikipedia.org/wiki/JSON_Streaming
+
+The disadvantage of these formats is that the full resulting document is not valid JSON.
+
+A variant of the streaming line delimited JSON, which still remains a valid document:
+
+```json
+[
+{"$id":"http://example.com/critters/213","name":"Jack Lantern"}
+,{"$id":"http://example.com/critters/344","name":"Jack Lantern"}
+]
+```
+
+The rules for interpreting this document as a stream:
+* Ignore first line of `[`
+* If line starts with `,` ignore it, and read the remaining part as a single JSON object.
+* Ignore terminating `]`
